@@ -102,18 +102,30 @@ const ACOES = {
     await query('update usuarios set hash=$2 where id=$1', [u.id, await cifrar(senhaOk(d.nova))]);
     await query('delete from sessoes where usuario=$1 and token<>$2', [u.id, sha(ler(req))]); return {};
   },
-  async dados(_, { u, uni }) {
-    const D = { project: [], prof: [], status: [], item: [], exp: [] };
-    const r = ehAdm(u) ? await query('select tipo,id,dados from registros where unidade=$1', [uni]) : await query(
-      `select tipo,id,dados from registros where unidade=$2 and (tipo in('status','item') or (tipo='prof' and id=$1) or (tipo='project' and dados->>'prof'=$1)
-       or (tipo='exp' and dados->>'project' in (select id from registros where unidade=$2 and tipo='project' and dados->>'prof'=$1)))`, [u.prof, uni]);
+  // Sem "desde", devolve tudo; com "desde", só o que mudou depois daquele número
+  async dados({ desde }, { u, uni }) {
+    const rev = Number((await query('select v from versoes where unidade=$1', [uni])).rows[0]?.v ?? 0);
+    const parcial = Number.isSafeInteger(desde) && desde >= 0 && desde <= rev, min = parcial ? desde : -1;
+    if (parcial && desde === rev) return { rev, igual: true };
+    const D = { rev, project: [], prof: [], status: [], item: [], exp: [] };
+    const r = ehAdm(u) ? await query('select tipo,id,dados from registros where unidade=$1 and rev>$2', [uni, min]) : await query(
+      `select tipo,id,dados from registros where unidade=$2 and rev>$3 and (tipo in('status','item') or (tipo='prof' and id=$1) or (tipo='project' and dados->>'prof'=$1)
+       or (tipo='exp' and dados->>'project' in (select id from registros where unidade=$2 and tipo='project' and dados->>'prof'=$1)))`, [u.prof, uni, min]);
     for (const x of r.rows) D[x.tipo]?.push({ ...x.dados, id: x.id });
-    if (ehAdm(u)) for (const x of (await query("select usuario,prof from usuarios where unidade=$1 and papel='prof'", [uni])).rows) { const p = D.prof.find(p => p.id === x.prof); if (p) p.login = x.usuario; }
+    if (ehAdm(u) && D.prof.length) for (const x of (await query("select usuario,prof from usuarios where unidade=$1 and papel='prof'", [uni])).rows) { const p = D.prof.find(p => p.id === x.prof); if (p) p.login = x.usuario; }
+    if (parcial) {
+      D.parcial = true;
+      D.fora = (await query('select tipo,id from excluidos where unidade=$1 and rev>$2', [uni, min])).rows.map(x => x.tipo + '/' + x.id);
+      // O profissional confere a lista dos próprios projetos: algum pode ter passado para outra pessoa
+      if (!ehAdm(u)) D.meus = (await query("select id from registros where unidade=$1 and tipo='project' and dados->>'prof'=$2", [uni, u.prof])).rows.map(x => x.id);
+    }
     return D;
   },
   // Visão do superusuário: todas as unidades, acessos e histórico
   async painel(d, { u }) {
     soSuper(u); const hoje = data(d.hoje, 'data');
+    const rev = hoje + '/' + ((await query('select max(id) m from historico')).rows[0].m ?? 0);
+    if (d.desde === rev) return { rev, igual: true };
     const unit = (await query(`select n.id, n.dados,
       (select count(*)::int from registros r where r.unidade=n.id and r.tipo='prof') profs,
       (select count(*)::int from usuarios a where a.unidade=n.id and a.papel='adm') adms,
@@ -125,7 +137,7 @@ const ACOES = {
       group by n.id, n.dados order by n.dados->>'name'`, [hoje])).rows.map(({ dados, ...x }) => ({ ...dados, ...x }));
     const admin = (await query("select id,usuario,nome,papel,unidade from usuarios where papel in('super','adm')")).rows.map(x => ({ id: x.id, name: x.nome, login: x.usuario, papel: x.papel, unit: x.unidade }));
     const hist = (await query('select h.id,h.quando,h.usuario,h.acao,h.detalhe,h.unidade from historico h order by h.id desc limit 500')).rows;
-    return { unit, admin, hist };
+    return { rev, unit, admin, hist };
   },
   async salvar({ tipo, id, dados }, { u, uni }) {
     if (tipo === 'admin') { soSuper(u); return salvarAcesso(u, id, dados); }
