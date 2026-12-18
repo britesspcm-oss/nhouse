@@ -34,8 +34,8 @@ main{padding-block:26px 70px;min-height:60vh}
 .note{background:var(--soft);padding:12px 16px;border-radius:6px;margin-bottom:20px}
 .empty{background:var(--soft);border-radius:8px;padding:34px 22px;text-align:center}.empty p{max-width:52ch;margin:6px auto 16px}.empty button{margin:4px}
 </style>
-<header><div class="w"><div class="top"><div><h1>Novos Projetos de Casas</h1><p id="who" style="margin-top:6px"></p></div><div class="two" id="hact"><button class="ghost" data-a="senha">Trocar senha</button><button class="ghost" data-a="leave">Sair</button><button class="hot" id="np" data-a="new" data-k="project">Novo projeto</button></div></div>
-<nav aria-label="Telas"><a href="#projetos" id="n1">Projetos</a><a href="#consulta">Consulta</a><a href="#itens">Serviços e produtos</a><a href="#profissionais" data-adm>Profissionais</a><a href="#status" data-adm>Status</a><a href="#administradores" data-adm>Administradores</a></nav></div></header>
+<header><div class="w"><div class="top"><div><h1>Novos Projetos de Casas</h1><p id="who" style="margin-top:6px"></p></div><div class="two" id="hact"><button class="ghost" id="bu" data-a="todas">Todas as unidades</button><button class="ghost" data-a="senha">Trocar senha</button><button class="ghost" data-a="leave">Sair</button><button class="hot" id="np" data-a="new" data-k="project">Novo projeto</button></div></div>
+<nav aria-label="Telas"><a href="#projetos" id="n1" data-uni>Projetos</a><a href="#consulta" data-uni>Consulta</a><a href="#itens" data-uni>Serviços e produtos</a><a href="#profissionais" data-adm>Profissionais</a><a href="#status" data-adm>Status</a><a href="#unidades" data-sup>Unidades</a><a href="#administradores" data-sup>Administradores</a><a href="#historico" data-sup>Histórico</a></nav></div></header>
 <main class="w">
 <p class="note" id="msg" role="status">Carregando os dados…</p>
 
@@ -45,7 +45,7 @@ main{padding-block:26px 70px;min-height:60vh}
 </style>
 <section id="v-inicio" hidden><div class="gate"><div class="plan" id="gpic"></div>
 <form id="login"><h2>Entrar</h2><label>Usuário<input id="lu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label>Senha<input id="lp" type="password" autocomplete="current-password" required></label><p class="bad" role="alert" hidden></p><button>Entrar</button><small>Esqueceu a senha? Peça uma nova à administração.</small></form>
-<form id="setup" hidden><h2>Criar o administrador</h2><p class="mut">Primeira vez no sistema. O código de instalação veio junto com as instruções.</p><label>Código de instalação<input id="sc" autocomplete="off" required></label><label>Seu nome<input id="sn" autocomplete="name" required></label><label>Usuário<input id="su" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label>Senha (mínimo 8 caracteres)<input id="sp" type="password" autocomplete="new-password" minlength="8" required></label><p class="bad" role="alert" hidden></p><button>Criar e entrar</button></form></div></section>
+<form id="setup" hidden><h2>Criar o superusuário</h2><p class="mut">Primeira vez no sistema. O código de instalação veio junto com as instruções.</p><label>Código de instalação<input id="sc" autocomplete="off" required></label><label>Seu nome<input id="sn" autocomplete="name" required></label><label>Usuário<input id="su" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label>Senha (mínimo 8 caracteres)<input id="sp" type="password" autocomplete="new-password" minlength="8" required></label><p class="bad" role="alert" hidden></p><button>Criar e entrar</button></form></div></section>
 
 <style>
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
@@ -53,7 +53,7 @@ main{padding-block:26px 70px;min-height:60vh}
 .card:hover h3{text-decoration:underline}
 .plan{position:relative;background:var(--blue);color:#fff}.plan svg{display:block;width:100%}.plan b{position:absolute;left:14px;top:10px;font-size:26px;font-weight:800}
 .card>div:last-child{padding:14px 16px 16px;display:grid;gap:6px;flex:1;align-content:start}.card h3{font-size:19px;line-height:1.2}
-.card .val{font-size:24px;font-weight:800;margin-top:6px}
+.uc>div{padding:18px;display:grid;gap:8px}.uc .two{align-items:center}.uc.off{opacity:.75}.card .val{font-size:24px;font-weight:800;margin-top:6px}
 .dot::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:7px}
 .two{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
 .meter{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--link)}.meter i.over{background:var(--hot)}
@@ -99,7 +99,9 @@ input[type=range]{padding:0;border:0;accent-color:var(--hot);background:none}
 <section id="v-itens" hidden><div class="hd"><h2>Serviços e produtos</h2><button data-a="new" data-k="item">Cadastrar serviço ou produto</button></div><div id="l-item"></div></section>
 <section id="v-profissionais" hidden><div class="hd"><h2>Profissionais responsáveis</h2><button data-a="new" data-k="prof">Cadastrar profissional</button></div><div id="l-prof"></div></section>
 <section id="v-status" hidden><div class="hd"><h2>Status dos projetos</h2><button data-a="new" data-k="status">Cadastrar status</button></div><div id="l-status"></div></section>
-<section id="v-administradores" hidden><div class="hd"><h2>Administradores</h2><button data-a="new" data-k="admin">Cadastrar administrador</button></div><div id="l-admin"></div></section>
+<section id="v-administradores" hidden><div class="hd"><h2>Administradores e superusuários</h2><button data-a="new" data-k="admin">Cadastrar acesso</button></div><div id="l-admin"></div></section>
+<section id="v-unidades" hidden><div class="hd"><h2>Unidades</h2><button data-a="new" data-k="unit">Cadastrar unidade</button></div><div class="sum" id="usum"></div><div class="cards" id="ulist"></div></section>
+<section id="v-historico" hidden><div class="hd"><h2>Histórico de ações</h2><small>Últimas 500 ações</small></div><div class="bar"><label>Buscar<input id="hq" type="search" placeholder="Pessoa, ação ou detalhe"></label><label>Unidade<select id="hu"></select></label></div><div id="hlist"></div></section>
 </main>
 
 <style>
@@ -123,8 +125,9 @@ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const cents=s=>{s=String(s).replace(/R\$|\s/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return /^\d+(\.\d{1,2})?$/.test(s)?Math.round(s*100):NaN};
 const money=c=>c==null?'':(c/100).toLocaleString('pt-BR',{minimumFractionDigits:2});
 const COLORS=['#8a94a3','#2f7de1','#f0a400','#8e4fd0','#16a05d','#d93a3a'],col=c=>/^#[0-9a-f]{6}$/i.test(c)?c:COLORS[0];
-const TIPOS=['project','prof','status','item','exp','admin'];
-const D={project:[],prof:[],status:[],item:[],exp:[],admin:[]};let ok1=false;
+const TIPOS=['project','prof','status','item','exp','admin','unit','hist'];
+let uni=null;
+const D={project:[],prof:[],status:[],item:[],exp:[],admin:[],unit:[],hist:[]};let ok1=false;
 let role=null,eu=null;
 let view='projetos',pid=null,shown=null,stack=[],tt;
 const by=(k,id)=>D[k].find(x=>x.id===id),nm=(k,id)=>by(k,id)?.name||'Não informado';
@@ -133,11 +136,12 @@ const list=k=>k==='status'?[...D.status].sort((a,b)=>(a.order??99)-(b.order??99)
 const sum=a=>a.reduce((t,x)=>t+(+x.value||0),0),exps=id=>D.exp.filter(x=>x.project===id);
 const pct=p=>Math.max(0,Math.min(100,+p.progress||0)),closed=p=>!!by('status',p.status)?.final;
 const adm=()=>role==='adm',mine=()=>adm()?D.project:D.project.filter(p=>p.prof===role),myExp=()=>{if(adm())return D.exp;const s=new Set(mine().map(p=>p.id));return D.exp.filter(x=>s.has(x.project))};
+const sup=()=>eu?.papel==='super';
 const toast=t=>{const e=$('toast');clearTimeout(tt);e.hidePopover();e.textContent=t;e.showPopover();tt=setTimeout(()=>e.hidePopover(),4500)};
 /* Conversa com o servidor */
-async function api(acao,d={}){let r,j;try{r=await fetch('/api/app',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,acao})});j=await r.json()}catch{throw Error('Sem conexão com o servidor. Tente de novo.')}
+async function api(acao,d={}){let r,j;try{r=await fetch('/api/app',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...d,acao,...(uni&&{unidade:uni.id})})});j=await r.json()}catch{throw Error('Sem conexão com o servidor. Tente de novo.')}
  if(r.status===401&&role){sair();throw Error('Sua sessão terminou. Entre de novo.')}if(!r.ok)throw Error(j.erro||'Não foi possível concluir.');return j}
-let vez=0;async function load(){const n=++vez,d=await api('dados');if(n!==vez||!role)return;for(const k of TIPOS)D[k]=d[k]||[];const was=ok1;ok1=true;$('msg').hidden=true;stack.forEach(r=>r.fill());if(was)draw();else route()}
+let vez=0;async function load(){const n=++vez,d=await api(sup()&&!uni?'painel':'dados',{hoje:today()});if(n!==vez||!role)return;for(const k of TIPOS)D[k]=d[k]||[];const was=ok1;ok1=true;$('msg').hidden=true;stack.forEach(r=>r.fill());if(was)draw();else route()}
 async function write(fn,ok){try{await fn();if(ok)toast(ok)}catch(e){erro=e.message;toast(erro);return false}await load().catch(()=>{});return true}
 let erro='';const save=(tipo,id,dados)=>api('salvar',{tipo,id,dados}),remove=(tipo,id)=>api('excluir',{tipo,id});
 
@@ -201,18 +205,26 @@ const used=(k,id)=>k==='item'?D.exp.filter(x=>x.item===id).length:D.project.filt
 function drawList(k){const a=list(k),el=$('l-'+k);
  if(!a.length){el.innerHTML=k==='item'?empty('Nenhum serviço ou produto','Cadastre os nomes usados nos lançamentos de gastos, ou comece com uma lista comum de obra e ajuste depois.','<button data-a="sug">Usar lista comum de obra</button>'):k==='prof'?empty('Nenhum profissional','Cadastre quem responde pelos projetos: arquiteto, engenheiro, mestre de obras.'):empty('Nenhum status','Cadastre as fases por que seus projetos passam.');return}
  const off=x=>x.off?' <small>(inativo)</small>':'';
- el.innerHTML=k==='admin'?tbl([['Nome'],['Usuário'],['','r']],a.map(x=>[esc(x.name)+(x.id===eu.id?' <small>(você)</small>':''),esc(x.login),x.id===eu.id?acts(k,x).split('</button>')[0]+'</button>':acts(k,x)])):k==='item'?tbl([['Nome'],['Tipo'],['Lançamentos','r'],['Total gasto','r'],['','r']],a.map(x=>{const e=myExp().filter(y=>y.item===x.id);return [esc(x.name)+off(x),esc(x.kind),e.length,`<span class="num">${brl(sum(e))}</span>`,adm()?acts(k,x):acts(k,x).split('</button>')[0]+'</button>']})):
+ el.innerHTML=k==='admin'?tbl([['Nome'],['Usuário'],['Acesso'],['Unidade'],['','r']],a.map(x=>[esc(x.name)+(x.id===eu.id?' <small>(você)</small>':''),esc(x.login),x.papel==='super'?'Superusuário':'Administrador',x.papel==='super'?'Todas':esc(nm('unit',x.unit)),x.id===eu.id?acts(k,x).split('</button>')[0]+'</button>':acts(k,x)])):k==='item'?tbl([['Nome'],['Tipo'],['Lançamentos','r'],['Total gasto','r'],['','r']],a.map(x=>{const e=myExp().filter(y=>y.item===x.id);return [esc(x.name)+off(x),esc(x.kind),e.length,`<span class="num">${brl(sum(e))}</span>`,adm()?acts(k,x):acts(k,x).split('</button>')[0]+'</button>']})):
  k==='prof'?tbl([['Nome'],['Função'],['Registro'],['Contato'],['Usuário'],['Projetos','r'],['','r']],a.map(x=>[esc(x.name)+off(x),esc(x.role),esc(x.reg),[x.phone,x.email].filter(Boolean).map(esc).join('<br>'),x.login?esc(x.login):'<span class="bad">Sem acesso</span>',used(k,x.id),acts(k,x)])):
  tbl([['Status'],['Encerra o projeto'],['Projetos','r'],['','r']],a.map(x=>[`<span class="dot" style="--c:${col(x.color)}">${esc(x.name)}</span>`,x.final?'Sim':'Não',used(k,x.id),acts(k,x)]))}
 
 const ready=()=>ok1;
 function drawGate(){$('gpic').innerHTML=house({id:'b',progress:100})}
-function sair(){role=eu=null;ok1=false;for(const k of TIPOS)D[k]=[];for(const d of document.querySelectorAll('dialog'))d.close();for(const i of ['pq','pst','ppr','cp','cr','cs','ci','cd','ca'])$(i).value='';$('cg').value='project';$('msg').hidden=true;view='';history.replaceState(null,'','#projetos');route()}
-function draw(){if(view==='inicio')return drawGate();if(!ready())return;({administradores:()=>drawList('admin'),projetos:drawProjects,projeto:drawProject,consulta:drawQuery,itens:()=>drawList('item'),profissionais:()=>drawList('prof'),status:()=>drawList('status')})[view]()}
-function route(){const h=decodeURIComponent(location.hash.slice(1)),V=['projetos','consulta','itens',...(adm()?['profissionais','status','administradores']:[])];const old=view+pid;
- if(h.startsWith('p-')){view='projeto';pid=h.slice(2)}else{view=V.includes(h)?h:'projetos';pid=null}
+function drawUnits(){const a=list('unit'),on=a.filter(x=>!x.off),t=k=>a.reduce((s,x)=>s+(+x[k]||0),0);
+ $('usum').innerHTML=tot([[on.length===1?'unidade ativa':'unidades ativas',on.length],['projetos em aberto',t('abertos')],['com prazo vencido',t('atrasados'),t('atrasados')?'bad':''],['gasto em todas as unidades',brl(t('gasto'))]]);
+ const n=(v,s,p)=>`${+v||0} ${+v===1?s:p}`;
+ $('ulist').innerHTML=a.map(x=>`<div class="card uc${x.off?' off':''}"><div><h3>${esc(x.name)}${x.off?' <small>(inativa)</small>':''}</h3><small>${[x.city,x.manager,x.phone].filter(Boolean).map(esc).join(' · ')||'Sem cidade ou responsável informado'}</small><div class="val num">${brl(x.gasto)}</div>${budget({budget:x.previsto},x.gasto)}<small>${n(x.abertos,'projeto em aberto','projetos em aberto')} de ${+x.projetos||0}${+x.atrasados?`, <span class="bad">${n(x.atrasados,'atrasado','atrasados')}</span>`:''}<br>${n(x.adms,'administrador','administradores')}, ${n(x.profs,'profissional','profissionais')}</small><div class="two"><button data-a="abrir" data-id="${esc(x.id)}">Abrir unidade</button><span>${acts('unit',x)}</span></div></div></div>`).join('')}
+function drawHist(){fill($('hu'),'unit','Todas');const q=norm($('hq').value),h=$('hu').value,a=D.hist.filter(x=>(!h||x.unidade===h)&&norm([x.usuario,x.acao,x.detalhe].join(' ')).includes(q));
+ $('hlist').innerHTML=a.length?tbl([['Quando'],['Quem'],['Unidade'],['Ação'],['Detalhe']],a.map(x=>[`<span class="num">${esc(new Date(x.quando).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}))}</span>`,esc(x.usuario),x.unidade?esc(by('unit',x.unidade)?.name||'Excluída'):'Geral',esc(x.acao),esc(x.detalhe)])):empty('Nenhuma ação encontrada','As ações feitas a partir de agora aparecem aqui.')}
+function limpaFiltros(){for(const i of ['pq','pst','ppr','cp','cr','cs','ci','cd','ca','hq','hu']){$(i).value='';delete $(i).dataset.want}$('cg').value='project'}
+async function trocaUnidade(x){uni=x?{id:x.id,name:x.name}:null;try{x?sessionStorage.setItem('casas-uni',JSON.stringify(uni)):sessionStorage.removeItem('casas-uni')}catch{}ok1=false;vez++;for(const k of TIPOS)D[k]=[];limpaFiltros();view='';history.replaceState(null,'',x?'#projetos':'#unidades');$('msg').hidden=false;$('msg').textContent='Carregando os dados…';route();try{await load()}catch(e){$('msg').textContent=e.message;if(uni){uni=null;try{sessionStorage.removeItem('casas-uni')}catch{}toast(e.message);await load().catch(()=>{})}}}
+function sair(){role=eu=uni=null;try{sessionStorage.removeItem('casas-uni')}catch{}ok1=false;for(const k of TIPOS)D[k]=[];for(const d of document.querySelectorAll('dialog'))d.close();limpaFiltros();$('msg').hidden=true;view='';history.replaceState(null,'','#projetos');route()}
+function draw(){if(view==='inicio')return drawGate();if(!ready())return;({administradores:()=>drawList('admin'),unidades:drawUnits,historico:drawHist,projetos:drawProjects,projeto:drawProject,consulta:drawQuery,itens:()=>drawList('item'),profissionais:()=>drawList('prof'),status:()=>drawList('status')})[view]()}
+function route(){const h=decodeURIComponent(location.hash.slice(1)),G=sup()&&!uni,V=G?['unidades','administradores','historico']:['projetos','consulta','itens',...(adm()?['profissionais','status']:[])];const old=view+pid;
+ if(!G&&h.startsWith('p-')){view='projeto';pid=h.slice(2)}else{view=V.includes(h)?h:V[0];pid=null}
  if(!role){view='inicio';pid=null}
- for(const e of document.querySelectorAll('[data-adm]'))e.hidden=!adm();$('np').hidden=!adm();$('cgp').hidden=$('cgp').disabled=!adm();$('hact').hidden=document.querySelector('nav').hidden=!role;$('n1').textContent=adm()?'Projetos':'Meus projetos';$('who').textContent=!role?'Controle de custos e andamento das obras':(adm()?'Administração: ':'Área do profissional: ')+eu.nome;
+ for(const e of document.querySelectorAll('[data-adm]'))e.hidden=!adm()||G;for(const e of document.querySelectorAll('[data-sup]'))e.hidden=!G;for(const e of document.querySelectorAll('[data-uni]'))e.hidden=G;$('np').hidden=!adm()||G;$('bu').hidden=!sup()||G;$('cgp').hidden=$('cgp').disabled=!adm();$('hact').hidden=document.querySelector('nav').hidden=!role;$('n1').textContent=adm()?'Projetos':'Meus projetos';$('who').textContent=!role?'Controle de custos e andamento das obras':sup()?(uni?uni.name+' · ':'')+'Superusuário: '+eu.nome:[eu.unidade,(adm()?'Administração: ':'Área do profissional: ')+eu.nome].filter(Boolean).join(' · ');
  if(view==='projeto'&&old!==view+pid){$('xf').reset();$('xd').value=today();$('an').value='';shown=null}
  for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='v-'+view||view!=='inicio'&&!ready();
  for(const a of document.querySelectorAll('nav a'))a.getAttribute('href')==='#'+(view==='projeto'?'projetos':view)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
@@ -223,12 +235,13 @@ const F={
  project:{t:['Novo projeto','Editar projeto'],f:[['name','Nome do projeto','text',1],['client','Cliente','text'],['address','Endereço da obra','text'],['prof','Profissional responsável','sel',1],['status','Status','sel',1],['start','Data de início','date',1],['end','Previsão de término','date',1],['budget','Orçamento previsto (R$), opcional','money'],['note','Observações','area']]},
  prof:{t:['Cadastrar profissional','Editar profissional'],f:[['name','Nome','text',1],['role','Função','text',0,'Ex.: arquiteto, engenheiro civil'],['reg','Registro (CREA ou CAU)','text'],['phone','Telefone','tel'],['email','E-mail','email'],['login','Usuário de acesso','user',0,'Ex.: joao.silva'],['senha','Senha de acesso','pass'],['off','Inativo (não aparece em novos projetos)','chk']]},
  status:{t:['Cadastrar status','Editar status'],f:[['name','Nome do status','text',1],['order','Ordem na lista','number'],['color','Cor','col'],['final','Este status encerra o projeto','chk']]},
- admin:{t:['Cadastrar administrador','Editar administrador'],f:[['name','Nome','text',1],['login','Usuário','user',1],['senha','Senha','pass']]},
+ admin:{t:['Cadastrar acesso','Editar acesso'],f:[['name','Nome','text',1],['papel','Tipo de acesso','papel'],['unit','Unidade (só para administrador)','sel'],['login','Usuário','user',1],['senha','Senha','pass']]},
+ unit:{t:['Cadastrar unidade','Editar unidade'],f:[['name','Nome da unidade','text',1],['city','Cidade','text'],['manager','Responsável','text'],['phone','Telefone','tel'],['off','Inativa (bloqueia o acesso de administradores e profissionais)','chk']]},
  item:{t:['Cadastrar serviço ou produto','Editar serviço ou produto'],f:[['name','Nome','text',1],['kind','Tipo','kind'],['off','Inativo (não aparece em novos lançamentos)','chk']]},
  exp:{t:['Lançar gasto','Editar gasto'],f:[['item','Serviço ou produto','sel',1],['date','Data','date',1],['value','Valor final (R$)','money',1],['note','Observação','text']]}};
-function form(kind,id,vals,done){const n=stack.length,def=F[kind],x=vals||(id?by(kind,id):kind==='project'?{start:today(),status:list('status')[0]?.id}:kind==='status'?{color:COLORS[D.status.length%6],order:D.status.length+1}:{})||{},d=document.createElement('dialog'),I=k=>`f${n}-${k}`;
+function form(kind,id,vals,done){const n=stack.length,def=F[kind],x=vals||(id?by(kind,id):kind==='project'?{start:today(),status:list('status')[0]?.id}:kind==='admin'?{unit:list('unit').length===1?list('unit')[0].id:''}:kind==='status'?{color:COLORS[D.status.length%6],order:D.status.length+1}:{})||{},d=document.createElement('dialog'),I=k=>`f${n}-${k}`;
  d.innerHTML=`<form novalidate><h2>${def.t[id?1:0]}</h2>${def.f.map(([k,l,t,req,ph])=>{const v=x[k],at=`id="${I(k)}"${req?' required':''}`;
-  return t==='sel'?`<label>${l}<select ${at} data-want="${esc(v||'')}"></select></label>`:t==='kind'?`<label>${l}<select ${at}>${['Serviço','Produto'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select></label>`:t==='area'?`<label class="full">${l}<textarea ${at} rows="3">${esc(v)}</textarea></label>`:t==='chk'?`<label class="chk full"><input type="checkbox" ${at}${v?' checked':''}>${l}</label>`:t==='col'?`<fieldset id="${I(k)}"><legend>${l}</legend>${COLORS.map((c,i)=>`<label class="sw"><input type="radio" name="${I(k)}" value="${c}" style="--c:${c}" aria-label="Cor ${i+1}"${c===v?' checked':''}></label>`).join('')}</fieldset>`:`<label${k==='name'?' class="full"':''}>${l}<input ${at} type="${t==='money'?'text" inputmode="decimal':t==='user'?'text" autocapitalize="none" spellcheck="false':t==='pass'?'password':t}" autocomplete="${t==='pass'?'new-password':'off'}" placeholder="${t==='money'?'0,00':t==='pass'?(x.login?'Deixe vazio para manter a atual':'Mínimo de 8 caracteres'):ph||''}" value="${esc(t==='money'&&typeof v==='number'?money(v):v)}"></label>`}).join('')}<p class="bad full" role="alert"></p><div class="act full"><button type="button" class="sec" data-x>Cancelar</button><button>Salvar</button></div></form>`;
+  return t==='sel'?`<label>${l}<select ${at} data-want="${esc(v||'')}"></select></label>`:t==='kind'?`<label>${l}<select ${at}>${['Serviço','Produto'].map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select></label>`:t==='papel'?`<label>${l}<select ${at}><option value="adm">Administrador de unidade</option><option value="super"${v==='super'?' selected':''}>Superusuário</option></select></label>`:t==='area'?`<label class="full">${l}<textarea ${at} rows="3">${esc(v)}</textarea></label>`:t==='chk'?`<label class="chk full"><input type="checkbox" ${at}${v?' checked':''}>${l}</label>`:t==='col'?`<fieldset id="${I(k)}"><legend>${l}</legend>${COLORS.map((c,i)=>`<label class="sw"><input type="radio" name="${I(k)}" value="${c}" style="--c:${c}" aria-label="Cor ${i+1}"${c===v?' checked':''}></label>`).join('')}</fieldset>`:`<label${k==='name'?' class="full"':''}>${l}<input ${at} type="${t==='money'?'text" inputmode="decimal':t==='user'?'text" autocapitalize="none" spellcheck="false':t==='pass'?'password':t}" autocomplete="${t==='pass'?'new-password':'off'}" placeholder="${t==='money'?'0,00':t==='pass'?(x.login?'Deixe vazio para manter a atual':'Mínimo de 8 caracteres'):ph||''}" value="${esc(t==='money'&&typeof v==='number'?money(v):v)}"></label>`}).join('')}<p class="bad full" role="alert"></p><div class="act full"><button type="button" class="sec" data-x>Cancelar</button><button>Salvar</button></div></form>`;
  document.body.append(d);const read=()=>Object.fromEntries(def.f.map(([k,,t])=>{const e=$(I(k));return [k,t==='chk'?e.checked:t==='col'?e.querySelector(':checked')?.value||COLORS[0]:e.value.trim()]}));
  const rec={kind,id,read,fill:()=>def.f.forEach(([k,,t])=>t==='sel'&&fill($(I(k)),k,'Escolha…',1))};stack.push(rec);rec.fill();
  const close=()=>d.close();d.onclose=()=>{stack=stack.filter(r=>r!==rec);d.remove()};d.querySelector('[data-x]').onclick=close;
@@ -236,7 +249,7 @@ function form(kind,id,vals,done){const n=stack.length,def=F[kind],x=vals||(id?by
  d.querySelector('form').onsubmit=async ev=>{ev.preventDefault();const v=read(),er=d.querySelector('[role=alert]'),bad=(k,t)=>{er.textContent=t;$(I(k)).focus()};
   for(const [k,l,t,req] of def.f){if(req&&(!v[k]||v[k]==='+'))return bad(k,'Preencha: '+l+'.');if(t==='money'){if(v[k]){v[k]=cents(v[k]);if(!(v[k]>0))return bad(k,'Digite um valor válido, como 1.250,00.')}else v[k]=null}if(t==='number')v[k]=v[k]===''?99:+v[k]}
   if(kind==='project'&&v.end<v.start)return bad('end','A previsão de término não pode ser antes do início.');
-  if(['prof','status','item'].includes(kind)&&D[kind].some(y=>y.id!==id&&norm(y.name)===norm(v.name)))return bad('name','Já existe um cadastro com esse nome.');
+  if(['prof','status','item','unit'].includes(kind)&&D[kind].some(y=>y.id!==id&&norm(y.name)===norm(v.name)))return bad('name','Já existe um cadastro com esse nome.');
   const b=d.querySelector('.act button:last-child');b.disabled=true;let nid=id;
   if(kind==='exp')v.project=x.project;
   const ok=await write(async()=>{nid=(await save(kind,id,v)).id},id?'Alterações salvas.':'Cadastro salvo.');b.disabled=false;
@@ -248,12 +261,12 @@ function ask(t,p,yes){const d=document.createElement('dialog');d.innerHTML=`<h2>
 function del(k,id){const x=by(k,id);if(!x)return;
  if(k==='exp')return ask('Excluir este gasto?',`${esc(nm('item',x.item))}, ${brl(x.value)}, em ${dt(x.date)}. Não dá para desfazer.`,()=>write(()=>remove(k,id),'Gasto excluído.'));
  if(k==='project'){const e=exps(id);return ask('Excluir o projeto?',`“${esc(x.name)}” será excluído junto com ${e.length} ${e.length===1?'gasto lançado':'gastos lançados'} (${brl(sum(e))}). Não dá para desfazer.`,async()=>{if(await write(()=>remove(k,id),'Projeto excluído.'))location.hash='projetos'})}
- const n=used(k,id);if(n)return ask('Este cadastro está em uso',`“${esc(x.name)}” aparece em ${n} ${k==='item'?(n===1?'lançamento':'lançamentos'):(n===1?'projeto':'projetos')}, por isso não pode ser excluído. ${k==='status'?'Troque o status desses projetos antes.':'Você pode editar e marcar como inativo.'}`);
+ const n=['prof','status','item'].includes(k)?used(k,id):0;if(n)return ask('Este cadastro está em uso',`“${esc(x.name)}” aparece em ${n} ${k==='item'?(n===1?'lançamento':'lançamentos'):(n===1?'projeto':'projetos')}, por isso não pode ser excluído. ${k==='status'?'Troque o status desses projetos antes.':'Você pode editar e marcar como inativo.'}`);
  ask('Excluir o cadastro?',`“${esc(x.name)}” será excluído. Não dá para desfazer.`,()=>write(()=>remove(k,id),'Cadastro excluído.'))}
 const SUG={Serviço:['Projeto arquitetônico','Projeto estrutural','Taxas e alvarás','Terraplenagem','Mão de obra: fundação','Mão de obra: alvenaria','Mão de obra: elétrica','Mão de obra: hidráulica','Mão de obra: pintura'],Produto:['Cimento','Areia e brita','Aço e ferragens','Tijolos e blocos','Madeira','Telhas e cobertura','Material elétrico','Material hidráulico','Pisos e revestimentos','Portas e janelas','Louças e metais','Tintas']};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const {a,k,id}=b.dataset;
- if(a==='leave'){await api('sair').catch(()=>{});return sair()}if(a==='senha')return trocar();if(!ready())return;
- if(a==='new')form(k);if(a==='edit')form(k,id);if(a==='del')del(k,id);
+ if(a==='todas'&&!ready())return trocaUnidade(null);if(a==='leave'){await api('sair').catch(()=>{});return sair()}if(a==='senha')return trocar();if(!ready())return;
+ if(a==='abrir')return trocaUnidade(by('unit',id));if(a==='todas')return trocaUnidade(null);if(a==='new')form(k);if(a==='edit')form(k,id);if(a==='del')del(k,id);
  if(a==='sug'){b.disabled=true;await write(async()=>{for(const [kind,l] of Object.entries(SUG))for(const name of l)if(!D.item.some(x=>norm(x.name)===norm(name)))await save('item',null,{name,kind,off:false})},'Lista adicionada. Edite ou exclua o que não usar.');b.disabled=false}
  if(a==='dellog'){const p=by('project',pid),x=p.log.find(l=>l.id===id);ask('Excluir este registro?',`${+x.p||0}% em ${dt(x.d)}.`,()=>write(()=>api('excluir_andamento',{project:p.id,id}),'Registro excluído.'))}});
 
@@ -267,11 +280,12 @@ for(const i of ['pq','pst','ppr','por'])$(i).addEventListener('input',()=>draw()
 for(const i of ['cg','cp','cr','cs','ci','cd','ca'])$(i).addEventListener('input',()=>draw());
 $('cl').onclick=()=>{for(const i of ['cp','cr','cs','ci','cd','ca'])$(i).value='';draw()};
 $('csv').onclick=async()=>{const q=s=>{s=String(s??'');if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));l.download='consulta-projetos-'+today()+'.csv';l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5e3)};
+for(const i of ['hq','hu'])$(i).addEventListener('input',()=>draw());
 addEventListener('hashchange',route);
 
 /* Entrada */
 async function boot(){try{const r=await api('inicio');$('msg').hidden=true;if(!r.eu){$('setup').hidden=!r.instalar;$('login').hidden=!!r.instalar;return route()}
- eu=r.eu;role=eu.papel==='adm'?'adm':eu.prof;$('msg').hidden=false;$('msg').textContent='Carregando os dados…';route();await load()}catch(e){$('msg').hidden=false;$('msg').textContent=e.message+' Recarregue a página para tentar de novo.'}}
+ eu=r.eu;role=eu.papel==='prof'?eu.prof:'adm';uni=null;if(sup())try{uni=JSON.parse(sessionStorage.getItem('casas-uni'))}catch{}$('msg').hidden=false;$('msg').textContent='Carregando os dados…';route();try{await load()}catch(e){if(!uni)throw e;await trocaUnidade(null)}}catch(e){$('msg').hidden=false;$('msg').textContent=e.message+' Recarregue a página para tentar de novo.'}}
 const porta=(f,acao,d)=>$(f).onsubmit=async e=>{e.preventDefault();const b=$(f).querySelector('button'),a=$(f).querySelector('[role=alert]');b.disabled=true;a.hidden=true;try{await api(acao,d());$(f).reset();history.replaceState(null,'',location.hash.startsWith('#p-')?location.hash:'#projetos');await boot()}catch(x){a.textContent=x.message;a.hidden=false}b.disabled=false};
 porta('login','entrar',()=>({usuario:$('lu').value,senha:$('lp').value}));
 porta('setup','instalar',()=>({codigo:$('sc').value,nome:$('sn').value,usuario:$('su').value,senha:$('sp').value}));
