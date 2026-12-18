@@ -14,7 +14,7 @@ const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '
 /* Senhas */
 async function cifrar(senha) { const sal = randomBytes(16); return sal.toString('hex') + ':' + (await scryptA(senha, sal, 64)).toString('hex'); }
 async function confere(senha, hash) { const [s, h] = hash.split(':'), a = Buffer.from(h, 'hex'), b = await scryptA(senha, Buffer.from(s, 'hex'), 64); return timingSafeEqual(a, b); }
-const FALSO = await cifrar(randomBytes(16).toString('hex'));
+let falso; const FALSO = () => falso ??= cifrar(randomBytes(16).toString('hex'));
 const senhaOk = s => typeof s === 'string' && s.length >= 8 && s.length <= 200 ? s : falha(400, 'A senha precisa ter pelo menos 8 caracteres.');
 const usuarioOk = u => { u = norm(u); return /^[a-z0-9][a-z0-9._@-]{2,59}$/.test(u) ? u : falha(400, 'O usuário precisa ter pelo menos 3 letras ou números, sem espaços.'); };
 
@@ -88,7 +88,7 @@ const ACOES = {
     const usuario = norm(d.usuario).slice(0, 60), ch = ['u|' + usuario + '|' + ip, 'ip|' + ip];
     await freio(ch[0]); await freio(ch[1], 40);
     const x = (await query('select id,hash from usuarios where usuario=$1', [usuario])).rows[0];
-    const certo = await confere(String(d.senha ?? '').slice(0, 200), x?.hash || FALSO);
+    const certo = await confere(String(d.senha ?? '').slice(0, 200), x?.hash || await FALSO());
     const bloqueado = x && (await query("select 1 from usuarios u left join registros r on r.tipo='prof' and r.id=u.prof left join unidades n on n.id=u.unidade where u.id=$1 and ((r.dados->>'off')='true' or (n.dados->>'off')='true')", [x.id])).rows.length;
     if (!x || !certo || bloqueado) { for (const c of ch) await errou(c); falha(401, 'Usuário ou senha incorretos.'); }
     await query('delete from tentativas where chave=$1', [ch[0]]);

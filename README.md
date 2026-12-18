@@ -15,9 +15,14 @@ Sistema de custos e andamento de projetos de casas, com várias unidades e login
 
 Nunca coloque senhas, o código de instalação ou o endereço do banco neste repositório.
 
+## Colocar no ar na Netlify
+
+Importe este repositório (as configurações já estão em `netlify.toml`) e cadastre a variável de ambiente `DATABASE_URL` com o endereço do banco.
+
 ## Estrutura
 
 - `public/index.html`: telas
 - `api/app.js`: servidor, login e permissões
+- `netlify/functions/app.mjs`: adaptador para rodar na Netlify
 - `lib/banco.js`: conexão com o banco e criação das tabelas
 - `lib/inicial.js`: status iniciais
