@@ -78,7 +78,9 @@ const ACOES = {
       await q('lock table usuarios in exclusive mode');
       if ((await q("select 1 from usuarios where papel='super' limit 1")).rows.length) falha(403, 'O administrador já foi criado.');
       await q("insert into usuarios(id,usuario,nome,hash,papel) values($1,$2,$3,$4,'super')", [id, usuario, nome, hash]);
-      for (const [i, v] of Object.entries(DADOS.status)) await gravar(q, 'principal', 'status', i, v);
+      // Só preenche os status se a unidade ainda não tiver nenhum (ao recriar o acesso, nada muda)
+      const vazia = !(await q("select 1 from registros where unidade='principal' and tipo='status' limit 1")).rows.length;
+      if (vazia && (await q("select 1 from unidades where id='principal'")).rows.length) for (const [i, v] of Object.entries(DADOS.status)) await gravar(q, 'principal', 'status', i, v);
     });
     await abrir(res, id); return {};
   },
